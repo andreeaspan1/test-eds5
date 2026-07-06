@@ -1,0 +1,198 @@
+{
+  "metadata": {
+    "projectType": "doc"
+  },
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://kaufmanrossin.com/"
+      ],
+      "representativeUrl": "https://kaufmanrossin.com/",
+      "coverageGaps": [],
+      "description": "Kaufman Rossin homepage - hero, family cards, industries accordion, video banner, half-image copy sections, quote callout, locations grid, and full-width CTA.",
+      "blocks": [
+        {
+          "name": "hero-homepage",
+          "instances": [
+            ".sbc-hero-homepage-kr"
+          ]
+        },
+        {
+          "name": "cards-insights",
+          "instances": [
+            "#sbc-kr-family-cards-block_9fe867ec551b0d316b4e866d856711c8"
+          ]
+        },
+        {
+          "name": "accordion-industries",
+          "instances": [
+            ".sbc-industries-accordion-kr"
+          ]
+        },
+        {
+          "name": "video-banner",
+          "instances": [
+            ".sbc-video-banner-kr"
+          ]
+        },
+        {
+          "name": "columns-halfimage",
+          "instances": [
+            ".sbc-half-image-copy-kr"
+          ]
+        },
+        {
+          "name": "columns-quote",
+          "instances": [
+            ".sbc-content-callout-quote"
+          ]
+        },
+        {
+          "name": "cards-family",
+          "instances": [
+            "#sbc-kr-family-cards-block_fb043f0b1498e890dfb1c74c9e663634"
+          ]
+        },
+        {
+          "name": "cards-locations",
+          "instances": [
+            ".sbc-locations-grid-kr"
+          ]
+        },
+        {
+          "name": "hero-cta",
+          "instances": [
+            ".sbc-cta-fullwidth-kr"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "rc3",
+          "name": "section-hero",
+          "selector": [
+            ".sbc-hero-homepage-kr"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-homepage"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc4",
+          "name": "section-insights-cards",
+          "selector": [
+            "#sbc-kr-family-cards-block_9fe867ec551b0d316b4e866d856711c8"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-insights"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "section-industries",
+          "selector": [
+            ".sbc-industries-accordion-kr"
+          ],
+          "style": null,
+          "blocks": [
+            "accordion-industries"
+          ],
+          "defaultContent": [
+            ".sbc-industries-accordion-kr__title"
+          ]
+        },
+        {
+          "id": "rc6",
+          "name": "section-video-banner",
+          "selector": [
+            ".sbc-video-banner-kr"
+          ],
+          "style": null,
+          "blocks": [
+            "video-banner"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc7",
+          "name": "section-solutions",
+          "selector": [
+            "#sbc-half-image-copy-kr-block_1cae70abecd3182dbe13054a48d5df2e"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-halfimage"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc8",
+          "name": "section-legacy",
+          "selector": [
+            "#sbc-half-image-copy-kr-block_9c9f5ff64294364bf6c79f9a33937f2a"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-halfimage"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc9",
+          "name": "section-quote",
+          "selector": [
+            ".sbc-content-callout-quote"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-quote"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc10",
+          "name": "section-family-cards",
+          "selector": [
+            "#sbc-kr-family-cards-block_fb043f0b1498e890dfb1c74c9e663634"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-family"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc11",
+          "name": "section-locations",
+          "selector": [
+            ".sbc-locations-grid-kr"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-locations"
+          ],
+          "defaultContent": [
+            ".sbc-locations-grid-kr__title"
+          ]
+        },
+        {
+          "id": "rc12",
+          "name": "section-cta",
+          "selector": [
+            ".sbc-cta-fullwidth-kr"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-cta"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ]
+}

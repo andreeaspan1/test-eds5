@@ -1,0 +1,32 @@
+{
+  "variantName": "cards-locations",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-07-06T12:30:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://kaufmanrossin.com/",
+    "originPage": "Kaufman Rossin homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "compact",
+    "purpose": "locations",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + linked city title",
+    "buttonCount": 0,
+    "imageCount": 1,
+    "itemCount": 5
+  },
+  "reuseGuidance": {
+    "suitableFor": ["office/location grids", "compact image + linked title tiles arranged in a multi-item row"],
+    "notSuitableFor": ["cards needing long descriptions or CTAs", "1-2 item feature layouts"]
+  },
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-06T12:30:00.000Z"
+  }
+}

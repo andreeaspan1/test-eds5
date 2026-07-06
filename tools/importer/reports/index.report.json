@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://kaufmanrossin.com/",
+  "path": "index",
+  "timestamp": "2026-07-06T12:57:08.821Z",
+  "title": "Kaufman Rossin | CPA Firm I Tax, Audit, Advisory Services",
+  "template": "homepage",
+  "blocks": [
+    "hero-homepage",
+    "cards-insights",
+    "accordion-industries",
+    "video-banner",
+    "columns-halfimage",
+    "columns-halfimage",
+    "columns-quote",
+    "cards-family",
+    "cards-locations",
+    "hero-cta"
+  ]
+}

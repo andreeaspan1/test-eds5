@@ -1,0 +1,225 @@
+/* Block: hero-homepage
+ * Full-bleed photographic hero with navy gradient overlay, centered white
+ * content, two CTA buttons, and a navy "RECOGNIZED FOR EXCELLENCE"
+ * credentials strip below. Values extracted from source computed styles at
+ * https://kaufmanrossin.com/ (.sbc-hero-homepage-kr).
+ *
+ * Authored EDS structure (see content/index.plain.html):
+ *   .hero-homepage
+ *     > div (row 1) > div (cell) > picture      <- background image
+ *     > div (row 2) > div (cell)                <- content + credentials
+ *         h1, p (copy), p>a (btn), p>a (btn),
+ *         p "RECOGNIZED FOR EXCELLENCE", p x4 (badges)
+ */
+
+/* full-bleed: cancel the section wrapper max-width/padding */
+.hero-homepage-container,
+.hero-homepage-wrapper {
+  max-width: unset;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-homepage {
+  position: relative;
+  display: block;
+  padding: 0;
+  margin: 0;
+  color: #fff;
+}
+
+/* Row 1 = the background image; pin it behind everything */
+.hero-homepage > div:nth-child(1) {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+}
+
+.hero-homepage > div:nth-child(1),
+.hero-homepage > div:nth-child(1) > div {
+  height: 100%;
+}
+
+.hero-homepage picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-homepage picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* navy gradient overlay over the photo */
+.hero-homepage > div:nth-child(1)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: linear-gradient(
+    rgb(29 76 126 / 50%) 0.14%,
+    rgb(29 76 126 / 90%) 100%
+  );
+}
+
+/* Row 2 = hero content, sits above the image */
+.hero-homepage > div:nth-child(2) {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+}
+
+/* content cell: centered column over the photo */
+.hero-homepage > div:nth-child(2) > div {
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 20px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-homepage h1 {
+  margin: 0 0 20px;
+  max-width: 930px;
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.hero-homepage > div:nth-child(2) > div > p {
+  margin: 0 0 30px;
+  max-width: 930px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* CTA buttons row: sit side by side, centered (decorate() groups the two
+   button-container paragraphs into .hero-homepage-buttons).
+   Buttons are auto-decorated by EDS into a.button; the primary (first)
+   inherits the global lime style. Override the second to the white variant. */
+.hero-homepage .hero-homepage-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 0;
+}
+
+.hero-homepage .hero-homepage-buttons .button-container {
+  margin: 0;
+}
+
+.hero-homepage a.button:any-link {
+  margin: 0;
+  padding: 14px 30px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  background-color: var(--brand-lime);
+  color: var(--brand-heading-navy);
+}
+
+.hero-homepage a.button:any-link:hover {
+  background-color: var(--brand-lime-dark);
+  border-color: var(--brand-lime-dark);
+  color: var(--brand-heading-navy);
+}
+
+/* second button = white / light variant with dark text */
+.hero-homepage .hero-homepage-buttons .button-container:last-child a.button:any-link,
+.hero-homepage a.button.secondary:any-link {
+  margin: 0;
+  background-color: #fff;
+  color: var(--brand-body-text);
+}
+
+.hero-homepage .hero-homepage-buttons .button-container:last-child a.button:any-link:hover,
+.hero-homepage a.button.secondary:any-link:hover {
+  background-color: var(--light-color);
+  border-color: transparent;
+  color: var(--brand-body-text);
+}
+
+/* "RECOGNIZED FOR EXCELLENCE" credentials strip.
+   In the authored structure these are the trailing paragraphs in the content
+   cell. They are lifted out of the centered column into a full-width navy
+   band via decorate() (see hero-homepage.js). */
+.hero-homepage .hero-homepage-credentials {
+  position: relative;
+  z-index: 2;
+  background-color: rgb(1 59 106);
+  padding: 20px 0;
+}
+
+.hero-homepage .hero-homepage-credentials-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 30px;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero-homepage .hero-homepage-credentials-label {
+  font-family: var(--body-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--brand-lime);
+}
+
+.hero-homepage .hero-homepage-credentials-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-homepage .hero-homepage-credentials-items span {
+  position: relative;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #fff;
+}
+
+/* thin vertical divider between badges */
+.hero-homepage .hero-homepage-credentials-items span + span::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 16px;
+  width: 1px;
+  background-color: rgb(255 255 255 / 30%);
+}
+
+@media (width >= 900px) {
+  .hero-homepage h1 {
+    font-size: 60px;
+  }
+}

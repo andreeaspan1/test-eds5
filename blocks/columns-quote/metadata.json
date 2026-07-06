@@ -1,0 +1,32 @@
+{
+  "variantName": "columns-quote",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-07-06T12:30:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://kaufmanrossin.com/",
+    "originPage": "Kaufman Rossin homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "accent",
+    "density": "spacious",
+    "purpose": "quote",
+    "imagePattern": "noimg"
+  },
+  "contentPattern": {
+    "structure": "large quote text + attribution on accent band with quote-mark motif",
+    "buttonCount": 0,
+    "imageCount": 0,
+    "itemCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": ["full-width pull-quote / testimonial callouts on an accent background", "leadership quote bands with attribution"],
+    "notSuitableFor": ["multi-column layouts", "image + copy feature rows"]
+  },
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-06T12:30:00.000Z"
+  }
+}

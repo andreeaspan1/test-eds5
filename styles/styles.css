@@ -1,3 +1,5 @@
+@import url('brand.css');
+
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -11,46 +13,33 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* colors (brand tokens defined in brand.css) */
+  --background-color: #fff;
+  --light-color: rgb(245 245 245);
+  --dark-color: rgb(0 59 106);
+  --text-color: rgb(33 37 41);
+  --link-color: rgb(29 76 126);
+  --link-hover-color: rgb(0 59 106);
 
   /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
+  --body-font-family: "nunito sans", "museo-sans", calibri, verdana, sans-serif;
+  --heading-font-family: rokkitt, "museo-slab", georgia, serif;
 
   /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
+  --body-font-size-m: 18px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
 
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
+  /* heading sizes (mobile-first) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 22px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
 
   /* nav height */
-  --nav-height: 64px;
-}
-
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
+  --nav-height: 88px;
 }
 
 @media (width >= 900px) {
@@ -60,13 +49,15 @@
     --body-font-size-s: 16px;
     --body-font-size-xs: 14px;
 
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
+    /* heading sizes (desktop, from source) */
+    --heading-font-size-xxl: 60px;
+    --heading-font-size-xl: 40px;
     --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
+    --heading-font-size-m: 24px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 18px;
+
+    --nav-height: 166px;
   }
 }
 
@@ -107,9 +98,22 @@ h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
   font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.2px;
+  color: var(--brand-heading-navy);
   scroll-margin: 40px;
+}
+
+/* default content typography extracted from source */
+main h2 {
+  line-height: 1.1;
+  margin-bottom: 0.4em;
+}
+
+main p {
+  color: var(--brand-body-text);
+  line-height: 1.5;
 }
 
 h1 { font-size: var(--heading-font-size-xxl); }
@@ -178,17 +182,29 @@ button.button {
   justify-content: center;
   max-width: 100%;
   margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
-  font-weight: 500;
+  border: 2px solid var(--brand-lime);
+  border-radius: 0;
+  padding: 14px 30px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  background-color: var(--brand-lime);
+  color: var(--brand-heading-navy);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+a.button:any-link:hover,
+button.button:hover {
+  background-color: var(--brand-lime-dark);
+  border-color: var(--brand-lime-dark);
 }
 
 a.button[aria-disabled="true"],
@@ -199,18 +215,18 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--brand-lime);
+  background-color: var(--brand-lime);
+  color: var(--brand-heading-navy);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--brand-lime-dark);
+  background-color: var(--brand-lime-dark);
+  color: var(--brand-heading-navy);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -322,4 +338,18 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+main .section.dark {
+  background-color: var(--brand-navy);
+  color: #fff;
+  margin: 0;
+  padding: 40px 0;
+}
+
+main .section.dark h1,
+main .section.dark h2,
+main .section.dark h3,
+main .section.dark p {
+  color: #fff;
 }

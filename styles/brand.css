@@ -1,0 +1,33 @@
+/* Brand design tokens extracted from https://kaufmanrossin.com/ */
+:root {
+  /* fonts — Museo Slab/Sans are Adobe commercial fonts; using closest free
+     Google Fonts substitutes: Rokkitt (slab serif) + Nunito Sans (geometric sans) */
+  --heading-font-family: rokkitt, "museo-slab", georgia, serif;
+  --body-font-family: "nunito sans", "museo-sans", calibri, verdana, sans-serif;
+
+  /* colors */
+  --background-color: #fff;
+  --text-color: rgb(33 37 41);
+  --link-color: rgb(29 76 126);
+  --link-hover-color: rgb(0 59 106);
+  --brand-navy: rgb(0 59 106);
+  --brand-heading-navy: rgb(29 76 126);
+  --brand-body-text: rgb(60 60 60);
+  --brand-lime: rgb(174 209 54);
+  --brand-lime-dark: rgb(154 189 34);
+  --light-color: rgb(245 245 245);
+  --dark-color: rgb(0 59 106);
+
+  /* spacing */
+  --section-padding: 80px;
+  --content-max-width: 1140px;
+  --nav-height: 166px;
+
+  /* heading sizes (desktop) */
+  --heading-size-xxl: 60px;
+  --heading-size-xl: 40px;
+  --heading-size-l: 28px;
+  --heading-size-m: 24px;
+  --heading-size-s: 20px;
+  --heading-size-xs: 18px;
+}

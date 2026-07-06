@@ -1,0 +1,32 @@
+{
+  "variantName": "columns-halfimage",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-07-06T12:30:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://kaufmanrossin.com/",
+    "originPage": "Kaufman Rossin homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "feature",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "copy column (heading + paragraph + CTA) + image column",
+    "buttonCount": 1,
+    "imageCount": 1,
+    "itemCount": 2
+  },
+  "reuseGuidance": {
+    "suitableFor": ["half-image / half-copy content rows", "alternating image + text feature sections (image can be on either side)"],
+    "notSuitableFor": ["3+ column comparison layouts", "text-only columns"]
+  },
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 2,
+    "lastUsed": "2026-07-06T12:30:00.000Z"
+  }
+}

@@ -1,0 +1,33 @@
+.columns-halfimage > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns-halfimage img {
+  width: 100%;
+}
+
+.columns-halfimage > div > div {
+  order: 1;
+}
+
+.columns-halfimage > div > .columns-halfimage-img-col {
+  order: 0;
+}
+
+.columns-halfimage > div > .columns-halfimage-img-col img {
+  display: block;
+}
+
+@media (width >= 900px) {
+  .columns-halfimage > div {
+    align-items: center;
+    flex-direction: unset;
+    gap: 24px;
+  }
+
+  .columns-halfimage > div > div {
+    flex: 1;
+    order: unset;
+  }
+}

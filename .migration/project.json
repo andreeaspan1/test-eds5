@@ -1,0 +1,10 @@
+{
+  "type": "doc",
+  "sites": {
+    "test-eds5": {
+      "previewOrg": "andreeaspan1",
+      "previewSite": "test-eds5",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

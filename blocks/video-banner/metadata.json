@@ -1,0 +1,32 @@
+{
+  "variantName": "video-banner",
+  "baseBlock": "video",
+  "version": "1.0.0",
+  "created": "2026-07-06T12:30:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://kaufmanrossin.com/",
+    "originPage": "Kaufman Rossin homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "dark",
+    "density": "spacious",
+    "purpose": "video",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "full-bleed poster/background image + heading + paragraph + play control + video link",
+    "buttonCount": 0,
+    "imageCount": 1,
+    "itemCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": ["full-width video banners with overlay heading and Play control", "featured single video with poster image"],
+    "notSuitableFor": ["multiple videos / galleries (use carousel)", "inline embedded videos without banner styling"]
+  },
+  "usage": {
+    "pagesUsing": ["/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-06T12:30:00.000Z"
+  }
+}
