@@ -1,61 +1,215 @@
-.accordion-industries details {
-  border: 1px solid #dadada;
+/* Block: accordion-industries ("Featured Industries") */
+
+/* Values extracted from source computed styles (kaufmanrossin.com). */
+
+.accordion-industries {
+  padding: 0;
 }
 
-/* stylelint-disable-next-line no-descending-specificity */
-.accordion-industries details + details {
-  margin-top: 24px;
+/* --- Section title --- */
+.accordion-industries .accordion-industries-title {
+  margin: 0 0 32px;
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: 0.2px;
+  color: var(--brand-heading-navy);
 }
 
-.accordion-industries details p {
-  margin-bottom: 0.8em;
+/* --- Layout wrapper (mobile-first: single column) --- */
+.accordion-industries .accordion-industries-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: flex-start;
 }
 
-.accordion-industries details summary {
-  position: relative;
-  padding: 0 16px;
-  padding-right: 46px;
-  cursor: pointer;
-  list-style: none;
-  overflow: auto;
-  transition: background-color 0.2s;
+.accordion-industries .accordion-industries-left {
+  width: 100%;
 }
 
-.accordion-industries details[open] summary {
-  background-color: var(--light-color);
-}
-
-.accordion-industries details summary:focus,
-.accordion-industries details summary:hover {
-  background-color: var(--light-color);
-}
-
-.accordion-industries details summary::-webkit-details-marker {
+/* Right column (image swap panels) hidden on mobile; images show inline */
+.accordion-industries .accordion-industries-right {
   display: none;
 }
 
-.accordion-industries details summary::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 18px;
-  transform: translateY(-50%) rotate(135deg);
-  width: 6px;
+/* --- Accordion items --- */
+.accordion-industries .accordion-industries-item {
+  width: 100%;
+}
+
+.accordion-industries .accordion-industries-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.accordion-industries .accordion-industries-item-title {
+  font-family: var(--body-font-family);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 27px;
+  color: var(--brand-heading-navy);
+}
+
+/* Chevron icon */
+.accordion-industries .accordion-industries-icon {
+  flex: 0 0 auto;
+  width: 12px;
   height: 6px;
-  border: 2px solid;
-  border-width: 2px 2px 0 0;
-  transition: transform 0.2s;
+  margin-left: 15px;
+  transition: transform 0.3s ease;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='6' viewBox='0 0 12 6' fill='none'><path d='M1 1L6 5L11 1' stroke='%231d4c7e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
 }
 
-.accordion-industries details[open] summary::after {
-  transform: translateY(-50%) rotate(-45deg);
+.accordion-industries .accordion-industries-item.is-active .accordion-industries-icon {
+  transform: rotate(180deg);
 }
 
-.accordion-industries details .accordion-industries-item-body {
-  padding: 0 16px;
+/* --- Accordion body (collapsible) --- */
+.accordion-industries .accordion-industries-body {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height 0.4s ease, opacity 0.3s ease;
 }
 
-.accordion-industries details[open] .accordion-industries-item-body {
-  border-top: 1px solid #dadada;
-  background-color: var(--background-color);
+.accordion-industries .accordion-industries-item.is-active .accordion-industries-body {
+  max-height: 1200px;
+  opacity: 1;
+}
+
+.accordion-industries .accordion-industries-body p {
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--brand-body-text);
+}
+
+/* Divider line under each item */
+.accordion-industries .accordion-industries-border {
+  height: 1px;
+  margin-top: 18px;
+  background-color: rgb(224 224 224);
+}
+
+/* --- Panel (image + CTA) --- */
+.accordion-industries .accordion-industries-panel-img {
+  margin-bottom: 30px;
+}
+
+.accordion-industries .accordion-industries-panel-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 605 / 330;
+  object-fit: cover;
+}
+
+/* CTA button: navy fill, white uppercase text, thin border, lime left accent */
+.accordion-industries .accordion-industries-cta:any-link {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  border: 1px solid rgb(189 189 189);
+  border-radius: 0;
+  padding: 10px 30px;
+  font-family: var(--body-font-family);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  text-decoration: none;
+  background-color: var(--brand-heading-navy);
+  color: #fff;
+  transition: background-color 0.25s ease;
+}
+
+.accordion-industries .accordion-industries-cta:any-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 6px;
+  height: 100%;
+  background-color: var(--brand-lime);
+}
+
+.accordion-industries .accordion-industries-cta:any-link:hover {
+  background-color: var(--brand-navy);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Mobile inline panel spacing */
+.accordion-industries .accordion-industries-panel-mobile {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.accordion-industries .accordion-industries-panel-mobile .accordion-industries-panel-cta {
+  padding-left: 6px;
+}
+
+/* ============ Desktop (two-column with absolute image-swap panel) ============ */
+@media (width >= 900px) {
+  .accordion-industries .accordion-industries-title {
+    margin: 0 0 50px;
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .accordion-industries .accordion-industries-wrap {
+    flex-direction: row;
+  }
+
+  .accordion-industries .accordion-industries-left {
+    flex: 0 0 45%;
+    max-width: 45%;
+    padding-right: 50px;
+  }
+
+  .accordion-industries .accordion-industries-right {
+    display: block;
+    position: relative;
+    flex: 1 1 0;
+    min-height: 422px;
+    padding-left: 50px;
+  }
+
+  /* On desktop, the inline (mobile) panel is hidden; the right column shows it */
+  .accordion-industries .accordion-industries-panel-mobile {
+    display: none;
+  }
+
+  /* Panels stacked absolutely; only the active one is visible */
+  .accordion-industries .accordion-industries-panel {
+    position: absolute;
+    top: 0;
+    left: 50px;
+    right: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .accordion-industries .accordion-industries-panel.is-active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
 }

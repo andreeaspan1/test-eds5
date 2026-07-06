@@ -56,7 +56,6 @@
     --heading-font-size-m: 24px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 18px;
-
     --nav-height: 166px;
   }
 }
@@ -105,17 +104,6 @@ h6 {
   scroll-margin: 40px;
 }
 
-/* default content typography extracted from source */
-main h2 {
-  line-height: 1.1;
-  margin-bottom: 0.4em;
-}
-
-main p {
-  color: var(--brand-body-text);
-  line-height: 1.5;
-}
-
 h1 { font-size: var(--heading-font-size-xxl); }
 h2 { font-size: var(--heading-font-size-xl); }
 h3 { font-size: var(--heading-font-size-l); }
@@ -131,6 +119,17 @@ pre,
 blockquote {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
+}
+
+/* default content typography extracted from source */
+main h2 {
+  line-height: 1.1;
+  margin-bottom: 0.4em;
+}
+
+main p {
+  color: var(--brand-body-text);
+  line-height: 1.5;
 }
 
 code,

@@ -1,33 +1,185 @@
+/* columns-halfimage — half image / half copy, mirrored order support.
+   Values extracted from computed styles on https://kaufmanrossin.com/ */
+
+/* Break the block out of the section's max-width so it spans full width. */
+.columns-halfimage-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+/* Row = the flex container holding the two cells (image + copy). */
 .columns-halfimage > div {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  gap: 0;
 }
 
-.columns-halfimage img {
-  width: 100%;
-}
-
+/* Cells share equal width on desktop; base = full width stacked. */
 .columns-halfimage > div > div {
-  order: 1;
+  flex: 1;
+  min-width: 0;
 }
 
+/* Image column: image fills the whole column, cropping to cover. */
 .columns-halfimage > div > .columns-halfimage-img-col {
-  order: 0;
+  order: -1;                 /* image always on top when stacked (mobile) */
+  padding: 0;
+  align-self: stretch;
+}
+
+.columns-halfimage > div > .columns-halfimage-img-col picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .columns-halfimage > div > .columns-halfimage-img-col img {
   display: block;
+  width: 100%;
+  height: 350px;             /* fixed image height on mobile */
+  object-fit: cover;
+  object-position: 50% 50%;
 }
 
+/* Copy column. */
+.columns-halfimage > div > div:not(.columns-halfimage-img-col) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 30px;        /* mobile padding */
+  max-width: 100%;
+}
+
+/* Body paragraph. Declared before the more-specific eyebrow rules below so
+   selector specificity stays in ascending source order. */
+.columns-halfimage > div > div:not(.columns-halfimage-img-col) p {
+  margin: 0 0 30px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--brand-body-text);
+}
+
+/* Eyebrow — the first bold paragraph above the heading. */
+.columns-halfimage > div > div:not(.columns-halfimage-img-col) > p:first-child strong {
+  display: block;
+  margin: 0 0 15px;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgb(98 127 0);
+}
+
+.columns-halfimage > div > div:not(.columns-halfimage-img-col) > p:first-child {
+  margin: 0;
+}
+
+/* Heading. */
+.columns-halfimage h2 {
+  margin: 0 0 25px;
+  font-family: var(--heading-font-family);
+  font-size: 28px;           /* mobile */
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--brand-navy);
+}
+
+/* CTA row — buttons sit side-by-side (built by the block JS). */
+.columns-halfimage .columns-halfimage-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 10px 0 0;
+}
+
+.columns-halfimage .columns-halfimage-ctas .button-container {
+  margin: 0;
+}
+
+/* Buttons — navy filled with a lime accent bar on the left edge. */
+main .columns-halfimage a.button:any-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  border: 1px solid rgb(189 189 189);
+  border-radius: 0;
+  padding: 10px 30px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  background-color: rgb(29 76 126);
+  color: #fff;
+  overflow: visible;
+}
+
+main .columns-halfimage a.button:any-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 100%;
+  background-color: var(--brand-lime);
+}
+
+main .columns-halfimage a.button:any-link:hover {
+  background-color: var(--brand-navy);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* "White" variant (2nd CTA) — white fill, dark text, same lime accent bar. */
+main .columns-halfimage a.button.secondary:any-link {
+  background-color: #fff;
+  color: var(--brand-body-text);
+}
+
+main .columns-halfimage a.button.secondary:any-link:hover {
+  background-color: rgb(245 245 245);
+  color: var(--brand-body-text);
+}
+
+/* DESKTOP */
 @media (width >= 900px) {
   .columns-halfimage > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
+    flex-direction: row;
+    align-items: stretch;
   }
 
-  .columns-halfimage > div > div {
-    flex: 1;
-    order: unset;
+  .columns-halfimage > div > .columns-halfimage-img-col {
+    order: unset;            /* respect authored order (image left/right) */
+  }
+
+  .columns-halfimage > div > .columns-halfimage-img-col img {
+    height: 100%;
+    min-height: 550px;
+  }
+
+  /* Content padding: more breathing room on the outer edge (away from image).
+     When the image is the SECOND cell (image on right), the copy is first:
+     pad it 60 80 60 100 (extra on the left / outer side). */
+  .columns-halfimage > div > div:not(.columns-halfimage-img-col) {
+    padding: 60px 80px 60px 100px;
+    max-width: none;
+  }
+
+  /* When the image is the FIRST cell (image on left), the copy is second:
+     mirror the padding -> extra on the right / outer side. */
+  .columns-halfimage > div > .columns-halfimage-img-col + div:not(.columns-halfimage-img-col) {
+    padding: 60px 100px 60px 80px;
+  }
+
+  .columns-halfimage h2 {
+    font-size: 36px;
+    line-height: 1.2;
   }
 }

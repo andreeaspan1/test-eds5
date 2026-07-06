@@ -1,27 +1,86 @@
+/* Block: cards-locations -- styles extracted from source computed styles
+   Source: .sbc-locations-grid-kr on https://kaufmanrossin.com/
+   A centered row of compact square photo tiles with a city-name link below each. */
+
+.cards-locations {
+  padding: 20px 0 40px;
+}
+
+/* grid = flex row, centered, wraps on smaller screens (source: display flex,
+   gap 30px, justify-content center) */
 .cards-locations > ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  grid-gap: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
 }
 
 .cards-locations > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  flex: 0 0 auto;
+  width: 140px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
 }
 
-.cards-locations .cards-locations-card-body {
-  margin: 16px;
-}
-
+/* the whole card is a link: image on top, name centered below */
 .cards-locations .cards-locations-card-image {
+  margin: 0 0 20px;
   line-height: 0;
 }
 
-.cards-locations > ul > li img {
+/* square photo tile (source: 200x200, object-fit cover, no radius) */
+.cards-locations .cards-locations-card-image img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  border-radius: 0;
+}
+
+/* city-name link below the image */
+.cards-locations .cards-locations-card-body {
+  margin: 0;
+  text-align: center;
+}
+
+.cards-locations .cards-locations-card-body a:any-link {
+  display: block;
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 30px;
+  color: var(--brand-navy);
+  text-decoration: none;
+}
+
+.cards-locations .cards-locations-card-body a:hover {
+  color: var(--brand-heading-navy);
+  text-decoration: none;
+}
+
+/* tablet: allow a touch more room */
+@media (width >= 600px) {
+  .cards-locations > ul > li {
+    width: 160px;
+  }
+}
+
+/* desktop: 5 across, full 200px tiles, 30px gap (source desktop values) */
+@media (width >= 900px) {
+  .cards-locations {
+    padding: 60px 0 80px;
+  }
+
+  .cards-locations > ul {
+    flex-wrap: nowrap;
+    gap: 30px;
+  }
+
+  .cards-locations > ul > li {
+    width: 200px;
+  }
 }

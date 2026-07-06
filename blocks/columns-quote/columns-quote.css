@@ -1,33 +1,74 @@
+/* columns-quote -- full-bleed pull-quote callout on navy background
+   Source: kaufmanrossin.com .sbc-content-callout-quote */
+
+/* Full-bleed navy background: break out of the .section max-width container */
+.columns-quote-wrapper {
+  max-width: 100% !important;
+  padding: 0 !important;
+}
+
+.columns-quote {
+  background-color: var(--brand-navy);
+  color: #fff;
+  text-align: left;
+  padding: 40px 0;
+}
+
+/* inner container: matches source .container (max-width 1140px, centered, 15px gutters) */
 .columns-quote > div {
-  display: flex;
-  flex-direction: column;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 15px;
 }
 
-.columns-quote img {
-  width: 100%;
-}
-
+/* content column: source .col-lg-8 = 66.6667% on desktop, full width on mobile */
 .columns-quote > div > div {
-  order: 1;
+  padding: 0 15px;
 }
 
-.columns-quote > div > .columns-quote-img-col {
-  order: 0;
-}
-
-.columns-quote > div > .columns-quote-img-col img {
+/* decorative quotation mark (source used a lime Font Awesome quote-left glyph) */
+.columns-quote > div > div::before {
+  content: "\201C";
   display: block;
+  font-family: var(--heading-font-family);
+  font-size: 90px;
+  line-height: 0.75;
+  font-weight: 700;
+  color: var(--brand-lime);
+  margin-bottom: 8px;
+}
+
+.columns-quote h2 {
+  margin: 0 0 30px;
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: normal;
+  color: #fff;
+  text-align: left;
+}
+
+.columns-quote p {
+  margin: 0 0 16px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #fff;
+}
+
+.columns-quote p:last-child {
+  margin-bottom: 0;
+}
+
+.columns-quote p strong {
+  font-weight: 700;
+  color: #fff;
 }
 
 @media (width >= 900px) {
-  .columns-quote > div {
-    align-items: center;
-    flex-direction: unset;
-    gap: 24px;
-  }
-
   .columns-quote > div > div {
-    flex: 1;
-    order: unset;
+    max-width: 66.6667%;
   }
 }

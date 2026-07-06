@@ -1,27 +1,170 @@
+/* Block: cards-family -- image cards with a navy heading label on top and a
+   description/CTA panel. Two-up grid variant of the shared firm-family cards
+   component. Values extracted from source computed styles (kaufmanrossin.com).
+
+   Mobile: label bar overlaps the image top, image, then an always-visible navy
+   content panel with description + lime-accent CTA (vertical stack).
+   Desktop (>= 900px): 2-column grid, card is a fixed-height tile, the content
+   panel becomes a dark overlay that slides up on hover. */
+
+.cards-family {
+  padding: 40px 30px;
+}
+
 .cards-family > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  grid-gap: 24px;
+  grid-template-columns: 1fr;
+  gap: 25px;
 }
 
 .cards-family > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  margin: 0;
+  padding: 0;
 }
 
-.cards-family .cards-family-card-body {
-  margin: 16px;
+/* Card = whole clickable link */
+.cards-family .cards-family-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  color: #fff;
 }
 
+.cards-family .cards-family-card:hover {
+  text-decoration: none;
+}
+
+/* Navy heading label -- overlaps the top of the image on mobile */
+.cards-family .cards-family-card-label {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-height: 78px;
+  margin: 0 20px -39px;
+  padding: 15px 20px;
+  box-sizing: border-box;
+  background-color: var(--brand-navy);
+  color: #fff;
+}
+
+.cards-family .cards-family-card-label span {
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #fff;
+}
+
+/* Image area */
 .cards-family .cards-family-card-image {
+  position: relative;
+  overflow: hidden;
   line-height: 0;
 }
 
-.cards-family > ul > li img {
+.cards-family .cards-family-card-image picture,
+.cards-family .cards-family-card-image img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
+}
+
+/* Description + CTA panel -- always visible navy panel below image on mobile */
+.cards-family .cards-family-card-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+  box-sizing: border-box;
+  background-color: var(--brand-navy);
+}
+
+.cards-family .cards-family-card-description {
+  margin: 0 0 15px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25.6px;
+  color: #fff;
+}
+
+/* CTA: uppercase text + lime accent line */
+.cards-family .cards-family-card-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cards-family .cards-family-card-cta-text {
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 21px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.cards-family .cards-family-card-cta-line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  margin-top: 5px;
+  background-color: var(--brand-lime);
+}
+
+/* Desktop: 2 columns, tile with slide-up hover overlay */
+@media (width >= 900px) {
+  .cards-family {
+    padding: 80px 0;
+  }
+
+  .cards-family > ul {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .cards-family .cards-family-card {
+    height: 480px;
+    overflow: visible;
+  }
+
+  .cards-family .cards-family-card-label {
+    min-height: 100px;
+    margin: 0;
+    padding: 20px 25px;
+  }
+
+  .cards-family .cards-family-card-label span {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .cards-family .cards-family-card-image {
+    height: 380px;
+  }
+
+  .cards-family .cards-family-card-content {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgb(57 57 57 / 70%);
+    opacity: 0;
+    transform: translateY(100%);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+
+  .cards-family .cards-family-card:hover .cards-family-card-content,
+  .cards-family .cards-family-card:focus-visible .cards-family-card-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

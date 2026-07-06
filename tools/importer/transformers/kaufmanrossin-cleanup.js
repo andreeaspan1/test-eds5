@@ -32,6 +32,10 @@ export default function transform(hookName, element, payload) {
       '.grecaptcha-badge',
       '#captcha',
       '.g-recaptcha-response',
+      // Cookiebot consent dialog + prefetch container (not page content)
+      '#CybotCookiebotDialog',
+      '#CybotCookiebotDialogBodyUnderlay',
+      '[id^="CybotCookiebot"]',
     ]);
   }
 

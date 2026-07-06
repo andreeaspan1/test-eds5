@@ -503,7 +503,11 @@ var CustomImportScript = (() => {
         "#rta_contact_us_div",
         ".grecaptcha-badge",
         "#captcha",
-        ".g-recaptcha-response"
+        ".g-recaptcha-response",
+        // Cookiebot consent dialog + prefetch container (not page content)
+        "#CybotCookiebotDialog",
+        "#CybotCookiebotDialogBodyUnderlay",
+        '[id^="CybotCookiebot"]'
       ]);
     }
     if (hookName === TransformHook.afterTransform) {

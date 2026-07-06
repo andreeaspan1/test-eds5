@@ -1,71 +1,167 @@
+/*
+ * Video Banner
+ * Full-bleed background photo with a floating navy content card and a
+ * circular play button. Values extracted from kaufmanrossin.com.
+ */
+
+/* Full-bleed: escape the section's max-width/padding. */
+.video-banner-wrapper {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 .video-banner {
-  text-align: center;
-  max-width: 900px;
-  margin: 24px auto;
-}
-
-.video-banner[data-embed-loaded='false']:not(.placeholder) {
-  /* reserve an approximate space to avoid extensive layout shifts */
-  aspect-ratio: 16 / 9;
-}
-
-.video-banner > div {
   display: flex;
-  justify-content: center;
-}
-
-.video-banner video {
-  max-width: 100%;
-}
-
-.video-banner .video-banner-placeholder {
-  width: 100%;
-  aspect-ratio: 16 / 9;
+  flex-direction: column;
   position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 
-.video-banner .video-banner-placeholder > * {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Content card (navy) — comes first, sits above the background. */
+.video-banner .video-banner-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  background-color: var(--brand-navy);
+}
+
+.video-banner .video-banner-card {
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.video-banner .video-banner-card h1,
+.video-banner .video-banner-card h2,
+.video-banner .video-banner-card h3 {
+  margin: 0 0 15px;
+  color: #fff;
+  font-family: var(--heading-font-family);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+.video-banner .video-banner-card p {
+  margin: 0;
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Background photo + play button. */
+.video-banner .video-banner-background {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.video-banner .video-banner-poster {
   position: absolute;
   inset: 0;
 }
 
-.video-banner[data-embed-loaded='true'] .video-banner-placeholder,
-.video-banner[data-embed-loaded='false'] .video-banner-placeholder + * {
-  visibility: hidden;
-  height: 0;
-  width: 0;
-}
-
-.video-banner .video-banner-placeholder picture img {
+.video-banner .video-banner-poster picture,
+.video-banner .video-banner-poster img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.video-banner .video-banner-placeholder-play button {
-  position: relative;
-  display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  outline: 2px solid;
+/* Circular play button, centered on the background. */
+.video-banner .video-banner-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  margin: 0;
   padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
-.video-banner .video-banner-placeholder-play button::before {
-  content: '';
+.video-banner .video-banner-play svg {
   display: block;
-  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+}
+
+.video-banner .video-banner-play:hover,
+.video-banner .video-banner-play:focus-visible {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+/* Video embed replaces the poster when playing. */
+.video-banner .video-banner-embed {
   position: absolute;
-  width: 0;
-  height: 24px;
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-  border-left: 18px solid;
-  top: 50%;
-  left: calc(50% + 2px);
-  transform: translate(-50%, -50%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-banner .video-banner-embed iframe,
+.video-banner .video-banner-embed video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+/* Tablet */
+@media (width >= 768px) {
+  .video-banner .video-banner-content {
+    max-width: 800px;
+    margin: 0 auto -75px;
+  }
+
+  .video-banner .video-banner-card {
+    padding: 40px 30px;
+  }
+
+  .video-banner .video-banner-card h1,
+  .video-banner .video-banner-card h2,
+  .video-banner .video-banner-card h3 {
+    margin: 0 0 20px;
+    font-size: 26px;
+  }
+
+  .video-banner .video-banner-background {
+    min-height: 500px;
+  }
+
+  .video-banner .video-banner-play {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Desktop */
+@media (width >= 1025px) {
+  .video-banner .video-banner-card {
+    padding: 50px 40px;
+  }
+
+  .video-banner .video-banner-card h1,
+  .video-banner .video-banner-card h2,
+  .video-banner .video-banner-card h3 {
+    font-size: 32px;
+  }
 }

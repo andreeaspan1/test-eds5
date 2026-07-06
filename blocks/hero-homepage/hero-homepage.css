@@ -33,12 +33,8 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  margin: 0;
-}
-
-.hero-homepage > div:nth-child(1),
-.hero-homepage > div:nth-child(1) > div {
   height: 100%;
+  margin: 0;
 }
 
 .hero-homepage picture {
@@ -71,6 +67,11 @@
   position: relative;
   z-index: 2;
   margin: 0;
+}
+
+/* background image cell fills its row */
+.hero-homepage > div:nth-child(1) > div {
+  height: 100%;
 }
 
 /* content cell: centered column over the photo */

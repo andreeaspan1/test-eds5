@@ -1,5 +1,4 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
-import { moveInstrumentation } from '../../scripts/scripts.js';
 
 /**
  * cards-insights: image-background cards with a navy heading label on top and a
@@ -11,7 +10,6 @@ export default function decorate(block) {
 
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
-    moveInstrumentation(row, li);
 
     const cells = [...row.children];
     const imageCell = cells.find((c) => c.querySelector('picture'));
@@ -34,7 +32,6 @@ export default function decorate(block) {
       label.className = 'cards-insights-card-label';
       const span = document.createElement('span');
       span.textContent = heading.textContent;
-      moveInstrumentation(heading, span);
       label.append(span);
       card.append(label);
     }
@@ -76,7 +73,6 @@ export default function decorate(block) {
   // Optimize pictures
   ul.querySelectorAll('picture > img').forEach((img) => {
     const optimizedPic = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
-    moveInstrumentation(img, optimizedPic.querySelector('img'));
     img.closest('picture').replaceWith(optimizedPic);
   });
 
