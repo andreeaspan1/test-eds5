@@ -325,17 +325,42 @@ header nav[aria-expanded="true"] .nav-hamburger-icon::after {
     display: none;
   }
 
+  /* Bottom bar: logo spans both rows on the left; the right column stacks
+     the search (top) over the main nav (bottom), matching the source. */
+  header nav .nav-bottom {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "brand search"
+      "brand main";
+    align-items: center;
+    row-gap: 10px;
+    padding: 22px 40px;
+  }
+
+  header nav .nav-brand {
+    grid-area: brand;
+    align-self: center;
+  }
+
+  header nav .nav-search {
+    grid-area: search;
+    justify-self: end;
+  }
+
   header nav .nav-main {
+    grid-area: main;
     order: 0;
     width: auto;
     display: block;
+    justify-self: end;
   }
 
   header nav .nav-main > ul {
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
-    gap: 28px;
+    gap: 34px;
   }
 
   header nav .nav-main > ul > li {
